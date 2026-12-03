@@ -1,0 +1,2322 @@
+selected_tag:t=""
+bin_dump_file:t=""
+
+mission_settings{
+  atmosphere{
+    pressure:r=760
+    temperature:r=0
+  }
+
+  stars{
+    latitude:r=48
+    longitude:r=44
+    year:i=1945
+    month:i=1
+    day:i=1
+    time:r=10
+  }
+
+  player{
+    army:i=1
+    wing:t="atank_01"
+    wing:t="atank_02"
+    wing:t="atank_03"
+    wing:t="atank_04"
+    wing:t="atank_05"
+    wing:t="atank_06"
+    wing:t="atank_07"
+    wing:t="atank_08"
+    wing:t="atank_09"
+    wing:t="atank_10"
+    wing:t="atank_11"
+    wing:t="atank_12"
+    wing:t="atank_13"
+    wing:t="atank_14"
+    wing:t="atank_15"
+    wing:t="atank_16"
+    wing:t="aplane_01"
+    wing:t="aplane_02"
+    wing:t="aplane_03"
+    wing:t="aplane_04"
+    wing:t="aplane_05"
+    wing:t="aplane_06"
+    wing:t="aplane_07"
+    wing:t="aplane_08"
+    wing:t="aplane_09"
+    wing:t="aplane_10"
+    wing:t="aplane_11"
+    wing:t="aplane_12"
+    wing:t="aplane_13"
+    wing:t="aplane_14"
+    wing:t="aplane_15"
+    wing:t="aplane_16"
+  }
+
+  player_teamB{
+    army:i=2
+    wing:t="btank_01"
+    wing:t="btank_02"
+    wing:t="btank_03"
+    wing:t="btank_04"
+    wing:t="btank_05"
+    wing:t="btank_06"
+    wing:t="btank_07"
+    wing:t="btank_08"
+    wing:t="btank_09"
+    wing:t="btank_10"
+    wing:t="btank_11"
+    wing:t="btank_12"
+    wing:t="btank_13"
+    wing:t="btank_14"
+    wing:t="btank_15"
+    wing:t="btank_16"
+    wing:t="bplane_01"
+    wing:t="bplane_02"
+    wing:t="bplane_03"
+    wing:t="bplane_04"
+    wing:t="bplane_05"
+    wing:t="bplane_06"
+    wing:t="bplane_07"
+    wing:t="bplane_08"
+    wing:t="bplane_09"
+    wing:t="bplane_10"
+    wing:t="bplane_11"
+    wing:t="bplane_12"
+    wing:t="bplane_13"
+    wing:t="bplane_14"
+    wing:t="bplane_15"
+    wing:t="bplane_16"
+  }
+
+  mission{
+    name:t="ThunderAces_ContainerPort_247"
+    level:t="levels/avg_container_port.bin"
+    type:t="singleMission"
+    restoreType:t="attempts"
+    optionalTakeOff:b=no
+    campaign:t="UserMissions"
+    environment:t="Day"
+    weather:t="good"
+    missionDebriefing:t=""
+    missionBriefing:t="discord.gg/thunderaces"
+
+    tags{
+    }
+
+    gt_mp_solo:b=yes
+    allowEmptyTeams:b=yes
+    allowedKillStreaks:b=yes
+    useTankBots:b=no
+    randomSpawnTeams:b=no
+    openDiffLevels:b=yes
+    chapter:t="air_ground_battles"
+    timeLimit:i=100000
+    scoreLimit:i=50000
+    difficulty:t="arcade"
+    deathPenaltyMul:r=1
+
+    mission{
+      difficulty:t="arcade"
+      useAlternativeMapCoord:b=yes
+      scoreLimit:i=50000
+      randomSpawnTeams:b=no
+      remapAiTankModels:b=yes
+    }
+
+    ranks{
+      min:i=1
+      max:i=25
+    }
+
+    allowedUnitTypes{
+      isAirplanesAllowed:b=yes
+      isTanksAllowed:b=yes
+      isShipsAllowed:b=no
+    }
+
+    locName:t="Thunder Aces | discord.gg/thunderaces"
+    locDesc:t="discord.gg/thunderaces"
+  }
+
+  cover_points{
+  }
+
+  aiParams{
+    aiEffectivenessViscosity:r=90
+    effectivenessDistances:p2=2500, 7000
+  }
+}
+
+imports{
+}
+
+triggers{
+  isCategory:b=yes
+  is_enabled:b=yes
+
+  onStartMission{
+    is_enabled:b=yes
+    comments:t=""
+
+    props{
+      actionsType:t="PERFORM_ALL"
+      conditionsType:t="ALL"
+      enableAfterComplete:b=no
+    }
+
+    events{
+      initMission{
+      }
+    }
+
+    conditions{
+    }
+
+    actions{
+      missionBattleArea{
+        area:t="battle_area"
+        air:b=yes
+        ground:b=yes
+        mapArea:b=no
+        airMapArea:b=no
+        killArea:b=no
+        detectionArea:b=no
+        killOutOfBattleArea:b=no
+      }
+      missionMarkAsRespawnPoint{
+        target:t="pvp_A_tank_grp"
+        offset:p3=0, 0, 0
+        canSpawnOnNeutral:b=no
+        removeAreas:b=no
+        useExisting:b=no
+        isUnit:b=no
+        isAirfield:b=no
+        isStrictSpawn:b=no
+        spawnEffect:b=no
+        team:t="A"
+        loc_name:t="PvP Port - Team A (tanks)"
+        isIndividual:b=yes
+        showOnMap:b=yes
+        radius:r=-1
+        tags{
+          tank:b=yes
+        }
+      }
+      missionMarkAsRespawnPoint{
+        target:t="pvp_B_tank_grp"
+        offset:p3=0, 0, 0
+        canSpawnOnNeutral:b=no
+        removeAreas:b=no
+        useExisting:b=no
+        isUnit:b=no
+        isAirfield:b=no
+        isStrictSpawn:b=no
+        spawnEffect:b=no
+        team:t="B"
+        loc_name:t="PvP Port - Team B (tanks)"
+        isIndividual:b=yes
+        showOnMap:b=yes
+        radius:r=-1
+        tags{
+          tank:b=yes
+        }
+      }
+      missionMarkAsRespawnPoint{
+        target:t="pvp_A_air_grp"
+        offset:p3=0, 0, 0
+        canSpawnOnNeutral:b=no
+        removeAreas:b=no
+        useExisting:b=no
+        isUnit:b=no
+        isAirfield:b=no
+        isStrictSpawn:b=no
+        spawnEffect:b=no
+        team:t="A"
+        loc_name:t="PvP Port - Team A (air)"
+        isIndividual:b=yes
+        showOnMap:b=yes
+        radius:r=-1
+        tags{
+          type_bomber:b=yes
+          type_fighter:b=yes
+          type_assault:b=yes
+          type_interceptor:b=yes
+          type_aa_fighter:b=yes
+        }
+      }
+      missionMarkAsRespawnPoint{
+        target:t="pvp_B_air_grp"
+        offset:p3=0, 0, 0
+        canSpawnOnNeutral:b=no
+        removeAreas:b=no
+        useExisting:b=no
+        isUnit:b=no
+        isAirfield:b=no
+        isStrictSpawn:b=no
+        spawnEffect:b=no
+        team:t="B"
+        loc_name:t="PvP Port - Team B (air)"
+        isIndividual:b=yes
+        showOnMap:b=yes
+        radius:r=-1
+        tags{
+          type_bomber:b=yes
+          type_fighter:b=yes
+          type_assault:b=yes
+          type_interceptor:b=yes
+          type_aa_fighter:b=yes
+        }
+      }
+      missionMarkAsRespawnPoint{
+        target:t="chill_A_tank_grp"
+        offset:p3=0, 0, 0
+        canSpawnOnNeutral:b=no
+        removeAreas:b=no
+        useExisting:b=no
+        isUnit:b=no
+        isAirfield:b=no
+        isStrictSpawn:b=no
+        spawnEffect:b=no
+        team:t="A"
+        loc_name:t="Chill Outskirts - no weapons (tanks)"
+        isIndividual:b=yes
+        showOnMap:b=yes
+        radius:r=-1
+        tags{
+          tank:b=yes
+        }
+      }
+      missionMarkAsRespawnPoint{
+        target:t="chill_B_tank_grp"
+        offset:p3=0, 0, 0
+        canSpawnOnNeutral:b=no
+        removeAreas:b=no
+        useExisting:b=no
+        isUnit:b=no
+        isAirfield:b=no
+        isStrictSpawn:b=no
+        spawnEffect:b=no
+        team:t="B"
+        loc_name:t="Chill Outskirts - no weapons (tanks)"
+        isIndividual:b=yes
+        showOnMap:b=yes
+        radius:r=-1
+        tags{
+          tank:b=yes
+        }
+      }
+      missionMarkAsRespawnPoint{
+        target:t="chill_A_air_grp"
+        offset:p3=0, 0, 0
+        canSpawnOnNeutral:b=no
+        removeAreas:b=no
+        useExisting:b=no
+        isUnit:b=no
+        isAirfield:b=no
+        isStrictSpawn:b=no
+        spawnEffect:b=no
+        team:t="A"
+        loc_name:t="Chill Outskirts - no weapons (air)"
+        isIndividual:b=yes
+        showOnMap:b=yes
+        radius:r=-1
+        tags{
+          type_bomber:b=yes
+          type_fighter:b=yes
+          type_assault:b=yes
+          type_interceptor:b=yes
+          type_aa_fighter:b=yes
+        }
+      }
+      missionMarkAsRespawnPoint{
+        target:t="chill_B_air_grp"
+        offset:p3=0, 0, 0
+        canSpawnOnNeutral:b=no
+        removeAreas:b=no
+        useExisting:b=no
+        isUnit:b=no
+        isAirfield:b=no
+        isStrictSpawn:b=no
+        spawnEffect:b=no
+        team:t="B"
+        loc_name:t="Chill Outskirts - no weapons (air)"
+        isIndividual:b=yes
+        showOnMap:b=yes
+        radius:r=-1
+        tags{
+          type_bomber:b=yes
+          type_fighter:b=yes
+          type_assault:b=yes
+          type_interceptor:b=yes
+          type_aa_fighter:b=yes
+        }
+      }
+      moAddMissionObjective{
+        target:t="discord.gg/thunderaces"
+        unit_or_area:t="discord_marker_01"
+      }
+      moSetObjectiveStatus{
+        target:t="discord.gg/thunderaces"
+        status:i=1
+        object_marking:i=0
+        object_var_comp_op:t="equal"
+        object_var_name:t=""
+      }
+      moAddMissionObjective{
+        target:t="discord.gg/thunderaces "
+        unit_or_area:t="discord_marker_02"
+      }
+      moSetObjectiveStatus{
+        target:t="discord.gg/thunderaces "
+        status:i=1
+        object_marking:i=0
+        object_var_comp_op:t="equal"
+        object_var_name:t=""
+      }
+      moAddMissionObjective{
+        target:t="discord.gg/thunderaces  "
+        unit_or_area:t="discord_marker_03"
+      }
+      moSetObjectiveStatus{
+        target:t="discord.gg/thunderaces  "
+        status:i=1
+        object_marking:i=0
+        object_var_comp_op:t="equal"
+        object_var_name:t=""
+      }
+      moAddMissionObjective{
+        target:t="discord.gg/thunderaces   "
+        unit_or_area:t="discord_marker_04"
+      }
+      moSetObjectiveStatus{
+        target:t="discord.gg/thunderaces   "
+        status:i=1
+        object_marking:i=0
+        object_var_comp_op:t="equal"
+        object_var_name:t=""
+      }
+      moAddMissionObjective{
+        target:t="discord.gg/thunderaces    "
+        unit_or_area:t="discord_marker_05"
+      }
+      moSetObjectiveStatus{
+        target:t="discord.gg/thunderaces    "
+        status:i=1
+        object_marking:i=0
+        object_var_comp_op:t="equal"
+        object_var_name:t=""
+      }
+      moAddMissionObjective{
+        target:t="discord.gg/thunderaces     "
+        unit_or_area:t="discord_marker_06"
+      }
+      moSetObjectiveStatus{
+        target:t="discord.gg/thunderaces     "
+        status:i=1
+        object_marking:i=0
+        object_var_comp_op:t="equal"
+        object_var_name:t=""
+      }
+      moAddMissionObjective{
+        target:t="discord.gg/thunderaces      "
+        unit_or_area:t="discord_marker_07"
+      }
+      moSetObjectiveStatus{
+        target:t="discord.gg/thunderaces      "
+        status:i=1
+        object_marking:i=0
+        object_var_comp_op:t="equal"
+        object_var_name:t=""
+      }
+      moAddMissionObjective{
+        target:t="discord.gg/thunderaces       "
+        unit_or_area:t="discord_marker_08"
+      }
+      moSetObjectiveStatus{
+        target:t="discord.gg/thunderaces       "
+        status:i=1
+        object_marking:i=0
+        object_var_comp_op:t="equal"
+        object_var_name:t=""
+      }
+    }
+  }
+
+  chill_lock{
+    is_enabled:b=yes
+    comments:t=""
+
+    props{
+      actionsType:t="PERFORM_ONE_BY_ONE"
+      conditionsType:t="ALL"
+      enableAfterComplete:b=yes
+    }
+
+    events{
+      periodicEvent{
+        time:r=0.3
+      }
+    }
+
+    conditions{
+      unitWhenInArea{
+        object:t="PlayerSquad"
+        target:t="chill_zone"
+        math:t="2D"
+        object_type:t="isAlive"
+        object_marking:i=0
+        object_var_name:t=""
+        object_var_comp_op:t="equal"
+        check_objects:t="any"
+      }
+    }
+
+    actions{
+      unitSetProperties{
+        object:t="PlayerSquad"
+        useForTriggerFiltered:b=yes
+        cannotShoot:b=yes
+      }
+    }
+  }
+
+  chill_unlock{
+    is_enabled:b=yes
+    comments:t=""
+
+    props{
+      actionsType:t="PERFORM_ONE_BY_ONE"
+      conditionsType:t="ALL"
+      enableAfterComplete:b=yes
+    }
+
+    events{
+      periodicEvent{
+        time:r=0.3
+      }
+    }
+
+    conditions{
+      unitWhenInArea{
+        object:t="PlayerSquad"
+        target:t="chill_zone"
+        math:t="notNear2D"
+        object_type:t="isAlive"
+        object_marking:i=0
+        object_var_name:t=""
+        object_var_comp_op:t="equal"
+        check_objects:t="any"
+      }
+    }
+
+    actions{
+      unitSetProperties{
+        object:t="PlayerSquad"
+        useForTriggerFiltered:b=yes
+        cannotShoot:b=no
+      }
+    }
+  }
+
+  chill_enter_hint{
+    is_enabled:b=yes
+    comments:t=""
+
+    props{
+      actionsType:t="PERFORM_ONE_BY_ONE"
+      conditionsType:t="ALL"
+      enableAfterComplete:b=no
+    }
+
+    events{
+      periodicEvent{
+        time:r=0.3
+      }
+    }
+
+    conditions{
+      unitWhenInArea{
+        object:t="PlayerSquad"
+        target:t="chill_zone"
+        math:t="2D"
+        object_type:t="isAlive"
+        object_marking:i=0
+        object_var_name:t=""
+        object_var_comp_op:t="equal"
+        check_objects:t="any"
+      }
+    }
+
+    actions{
+      playHint{
+        hintType:t="bottom"
+        name:t="CHILL ZONE: weapons disabled. Head towards the port to fight. | discord.gg/thunderaces"
+        action:t="show"
+        shouldFadeOut:b=yes
+        isOverFade:b=no
+        time:r=6
+        priority:i=0
+        target:t="PlayerSquad"
+        target_type:t="isAlive"
+        target_marking:i=0
+        object_var_name:t=""
+        object_var_comp_op:t="equal"
+        object_var_value:i=0
+        useForTriggerFiltered:b=yes
+      }
+      triggerEnable{
+        target:t="chill_leave_hint"
+      }
+    }
+  }
+
+  chill_leave_hint{
+    is_enabled:b=no
+    comments:t=""
+
+    props{
+      actionsType:t="PERFORM_ONE_BY_ONE"
+      conditionsType:t="ALL"
+      enableAfterComplete:b=no
+    }
+
+    events{
+      periodicEvent{
+        time:r=0.3
+      }
+    }
+
+    conditions{
+      unitWhenInArea{
+        object:t="PlayerSquad"
+        target:t="chill_zone"
+        math:t="notNear2D"
+        object_type:t="isAlive"
+        object_marking:i=0
+        object_var_name:t=""
+        object_var_comp_op:t="equal"
+        check_objects:t="all"
+      }
+    }
+
+    actions{
+      playHint{
+        hintType:t="bottom"
+        name:t="Leaving the chill zone: weapons enabled. | discord.gg/thunderaces"
+        action:t="show"
+        shouldFadeOut:b=yes
+        isOverFade:b=no
+        time:r=6
+        priority:i=0
+        target:t="PlayerSquad"
+        target_type:t="isAlive"
+        target_marking:i=0
+        object_var_name:t=""
+        object_var_comp_op:t="equal"
+        object_var_value:i=0
+        useForTriggerFiltered:b=yes
+      }
+      triggerEnable{
+        target:t="chill_enter_hint"
+      }
+    }
+  }
+
+  infinite_ammo{
+    is_enabled:b=yes
+    comments:t=""
+
+    props{
+      actionsType:t="PERFORM_ONE_BY_ONE"
+      conditionsType:t="ALL"
+      enableAfterComplete:b=yes
+    }
+
+    events{
+      periodicEvent{
+        time:r=0.5
+      }
+    }
+
+    conditions{
+      unitWhenInArea{
+        object:t="PlayerSquad"
+        target:t="chill_zone"
+        math:t="notNear2D"
+        object_type:t="isAlive"
+        object_marking:i=0
+        object_var_name:t=""
+        object_var_comp_op:t="equal"
+        check_objects:t="any"
+      }
+    }
+
+    actions{
+      unitRestore{
+        target:t="PlayerSquad"
+        target_marking:i=0
+        ressurectIfDead:b=no
+        fullRestore:b=no
+        ammoRestore:b=yes
+        useForTriggerFiltered:b=yes
+      }
+    }
+  }
+}
+
+mission_objectives{
+  isCategory:b=yes
+  is_enabled:b=yes
+
+  "discord.gg/thunderaces"{
+    is_enabled:b=yes
+    comments:t=""
+    type:t="abstractMissionObjective"
+
+    props{
+      isPrimary:b=yes
+      timeLimit:i=31536000
+    }
+
+    onSuccess{
+    }
+
+    onFailed{
+    }
+  }
+
+  "discord.gg/thunderaces "{
+    is_enabled:b=yes
+    comments:t=""
+    type:t="abstractMissionObjective"
+
+    props{
+      isPrimary:b=yes
+      timeLimit:i=31536000
+    }
+
+    onSuccess{
+    }
+
+    onFailed{
+    }
+  }
+
+  "discord.gg/thunderaces  "{
+    is_enabled:b=yes
+    comments:t=""
+    type:t="abstractMissionObjective"
+
+    props{
+      isPrimary:b=yes
+      timeLimit:i=31536000
+    }
+
+    onSuccess{
+    }
+
+    onFailed{
+    }
+  }
+
+  "discord.gg/thunderaces   "{
+    is_enabled:b=yes
+    comments:t=""
+    type:t="abstractMissionObjective"
+
+    props{
+      isPrimary:b=yes
+      timeLimit:i=31536000
+    }
+
+    onSuccess{
+    }
+
+    onFailed{
+    }
+  }
+
+  "discord.gg/thunderaces    "{
+    is_enabled:b=yes
+    comments:t=""
+    type:t="abstractMissionObjective"
+
+    props{
+      isPrimary:b=yes
+      timeLimit:i=31536000
+    }
+
+    onSuccess{
+    }
+
+    onFailed{
+    }
+  }
+
+  "discord.gg/thunderaces     "{
+    is_enabled:b=yes
+    comments:t=""
+    type:t="abstractMissionObjective"
+
+    props{
+      isPrimary:b=yes
+      timeLimit:i=31536000
+    }
+
+    onSuccess{
+    }
+
+    onFailed{
+    }
+  }
+
+  "discord.gg/thunderaces      "{
+    is_enabled:b=yes
+    comments:t=""
+    type:t="abstractMissionObjective"
+
+    props{
+      isPrimary:b=yes
+      timeLimit:i=31536000
+    }
+
+    onSuccess{
+    }
+
+    onFailed{
+    }
+  }
+
+  "discord.gg/thunderaces       "{
+    is_enabled:b=yes
+    comments:t=""
+    type:t="abstractMissionObjective"
+
+    props{
+      isPrimary:b=yes
+      timeLimit:i=31536000
+    }
+
+    onSuccess{
+    }
+
+    onFailed{
+    }
+  }
+}
+
+variables{
+}
+
+dialogs{
+}
+
+airfields{
+}
+
+effects{
+}
+
+units{
+  tankModels{
+    name:t="atank_01"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [0, 0, 0]]
+    unit_class:t="aaa_dummy"
+    closed_waypoints:b=no
+
+    props{
+      army:i=2
+      count:i=1
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="atank_02"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [0, 0, 0]]
+    unit_class:t="aaa_dummy"
+    closed_waypoints:b=no
+
+    props{
+      army:i=2
+      count:i=1
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="atank_03"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [0, 0, 0]]
+    unit_class:t="aaa_dummy"
+    closed_waypoints:b=no
+
+    props{
+      army:i=2
+      count:i=1
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="atank_04"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [0, 0, 0]]
+    unit_class:t="aaa_dummy"
+    closed_waypoints:b=no
+
+    props{
+      army:i=2
+      count:i=1
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="atank_05"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [0, 0, 0]]
+    unit_class:t="aaa_dummy"
+    closed_waypoints:b=no
+
+    props{
+      army:i=2
+      count:i=1
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="atank_06"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [0, 0, 0]]
+    unit_class:t="aaa_dummy"
+    closed_waypoints:b=no
+
+    props{
+      army:i=2
+      count:i=1
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="atank_07"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [0, 0, 0]]
+    unit_class:t="aaa_dummy"
+    closed_waypoints:b=no
+
+    props{
+      army:i=2
+      count:i=1
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="atank_08"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [0, 0, 0]]
+    unit_class:t="aaa_dummy"
+    closed_waypoints:b=no
+
+    props{
+      army:i=2
+      count:i=1
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="atank_09"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [0, 0, 0]]
+    unit_class:t="aaa_dummy"
+    closed_waypoints:b=no
+
+    props{
+      army:i=2
+      count:i=1
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="atank_10"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [0, 0, 0]]
+    unit_class:t="aaa_dummy"
+    closed_waypoints:b=no
+
+    props{
+      army:i=2
+      count:i=1
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="atank_11"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [0, 0, 0]]
+    unit_class:t="aaa_dummy"
+    closed_waypoints:b=no
+
+    props{
+      army:i=2
+      count:i=1
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="atank_12"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [0, 0, 0]]
+    unit_class:t="aaa_dummy"
+    closed_waypoints:b=no
+
+    props{
+      army:i=2
+      count:i=1
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="atank_13"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [0, 0, 0]]
+    unit_class:t="aaa_dummy"
+    closed_waypoints:b=no
+
+    props{
+      army:i=2
+      count:i=1
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="atank_14"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [0, 0, 0]]
+    unit_class:t="aaa_dummy"
+    closed_waypoints:b=no
+
+    props{
+      army:i=2
+      count:i=1
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="atank_15"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [0, 0, 0]]
+    unit_class:t="aaa_dummy"
+    closed_waypoints:b=no
+
+    props{
+      army:i=2
+      count:i=1
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="atank_16"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [0, 0, 0]]
+    unit_class:t="aaa_dummy"
+    closed_waypoints:b=no
+
+    props{
+      army:i=2
+      count:i=1
+    }
+
+    way{
+    }
+  }
+
+  armada{
+    name:t="aplane_01"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [0, 800, 0]]
+    unit_class:t="a-20g"
+    closed_waypoints:b=no
+
+    props{
+      army:i=2
+      count:i=1
+    }
+
+    way{
+    }
+  }
+
+  armada{
+    name:t="aplane_02"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [0, 800, 0]]
+    unit_class:t="a-20g"
+    closed_waypoints:b=no
+
+    props{
+      army:i=2
+      count:i=1
+    }
+
+    way{
+    }
+  }
+
+  armada{
+    name:t="aplane_03"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [0, 800, 0]]
+    unit_class:t="a-20g"
+    closed_waypoints:b=no
+
+    props{
+      army:i=2
+      count:i=1
+    }
+
+    way{
+    }
+  }
+
+  armada{
+    name:t="aplane_04"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [0, 800, 0]]
+    unit_class:t="a-20g"
+    closed_waypoints:b=no
+
+    props{
+      army:i=2
+      count:i=1
+    }
+
+    way{
+    }
+  }
+
+  armada{
+    name:t="aplane_05"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [0, 800, 0]]
+    unit_class:t="a-20g"
+    closed_waypoints:b=no
+
+    props{
+      army:i=2
+      count:i=1
+    }
+
+    way{
+    }
+  }
+
+  armada{
+    name:t="aplane_06"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [0, 800, 0]]
+    unit_class:t="a-20g"
+    closed_waypoints:b=no
+
+    props{
+      army:i=2
+      count:i=1
+    }
+
+    way{
+    }
+  }
+
+  armada{
+    name:t="aplane_07"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [0, 800, 0]]
+    unit_class:t="a-20g"
+    closed_waypoints:b=no
+
+    props{
+      army:i=2
+      count:i=1
+    }
+
+    way{
+    }
+  }
+
+  armada{
+    name:t="aplane_08"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [0, 800, 0]]
+    unit_class:t="a-20g"
+    closed_waypoints:b=no
+
+    props{
+      army:i=2
+      count:i=1
+    }
+
+    way{
+    }
+  }
+
+  armada{
+    name:t="aplane_09"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [0, 800, 0]]
+    unit_class:t="a-20g"
+    closed_waypoints:b=no
+
+    props{
+      army:i=2
+      count:i=1
+    }
+
+    way{
+    }
+  }
+
+  armada{
+    name:t="aplane_10"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [0, 800, 0]]
+    unit_class:t="a-20g"
+    closed_waypoints:b=no
+
+    props{
+      army:i=2
+      count:i=1
+    }
+
+    way{
+    }
+  }
+
+  armada{
+    name:t="aplane_11"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [0, 800, 0]]
+    unit_class:t="a-20g"
+    closed_waypoints:b=no
+
+    props{
+      army:i=2
+      count:i=1
+    }
+
+    way{
+    }
+  }
+
+  armada{
+    name:t="aplane_12"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [0, 800, 0]]
+    unit_class:t="a-20g"
+    closed_waypoints:b=no
+
+    props{
+      army:i=2
+      count:i=1
+    }
+
+    way{
+    }
+  }
+
+  armada{
+    name:t="aplane_13"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [0, 800, 0]]
+    unit_class:t="a-20g"
+    closed_waypoints:b=no
+
+    props{
+      army:i=2
+      count:i=1
+    }
+
+    way{
+    }
+  }
+
+  armada{
+    name:t="aplane_14"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [0, 800, 0]]
+    unit_class:t="a-20g"
+    closed_waypoints:b=no
+
+    props{
+      army:i=2
+      count:i=1
+    }
+
+    way{
+    }
+  }
+
+  armada{
+    name:t="aplane_15"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [0, 800, 0]]
+    unit_class:t="a-20g"
+    closed_waypoints:b=no
+
+    props{
+      army:i=2
+      count:i=1
+    }
+
+    way{
+    }
+  }
+
+  armada{
+    name:t="aplane_16"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [0, 800, 0]]
+    unit_class:t="a-20g"
+    closed_waypoints:b=no
+
+    props{
+      army:i=2
+      count:i=1
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="btank_01"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [0, 0, 0]]
+    unit_class:t="aaa_dummy"
+    closed_waypoints:b=no
+
+    props{
+      army:i=1
+      count:i=1
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="btank_02"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [0, 0, 0]]
+    unit_class:t="aaa_dummy"
+    closed_waypoints:b=no
+
+    props{
+      army:i=1
+      count:i=1
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="btank_03"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [0, 0, 0]]
+    unit_class:t="aaa_dummy"
+    closed_waypoints:b=no
+
+    props{
+      army:i=1
+      count:i=1
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="btank_04"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [0, 0, 0]]
+    unit_class:t="aaa_dummy"
+    closed_waypoints:b=no
+
+    props{
+      army:i=1
+      count:i=1
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="btank_05"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [0, 0, 0]]
+    unit_class:t="aaa_dummy"
+    closed_waypoints:b=no
+
+    props{
+      army:i=1
+      count:i=1
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="btank_06"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [0, 0, 0]]
+    unit_class:t="aaa_dummy"
+    closed_waypoints:b=no
+
+    props{
+      army:i=1
+      count:i=1
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="btank_07"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [0, 0, 0]]
+    unit_class:t="aaa_dummy"
+    closed_waypoints:b=no
+
+    props{
+      army:i=1
+      count:i=1
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="btank_08"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [0, 0, 0]]
+    unit_class:t="aaa_dummy"
+    closed_waypoints:b=no
+
+    props{
+      army:i=1
+      count:i=1
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="btank_09"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [0, 0, 0]]
+    unit_class:t="aaa_dummy"
+    closed_waypoints:b=no
+
+    props{
+      army:i=1
+      count:i=1
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="btank_10"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [0, 0, 0]]
+    unit_class:t="aaa_dummy"
+    closed_waypoints:b=no
+
+    props{
+      army:i=1
+      count:i=1
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="btank_11"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [0, 0, 0]]
+    unit_class:t="aaa_dummy"
+    closed_waypoints:b=no
+
+    props{
+      army:i=1
+      count:i=1
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="btank_12"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [0, 0, 0]]
+    unit_class:t="aaa_dummy"
+    closed_waypoints:b=no
+
+    props{
+      army:i=1
+      count:i=1
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="btank_13"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [0, 0, 0]]
+    unit_class:t="aaa_dummy"
+    closed_waypoints:b=no
+
+    props{
+      army:i=1
+      count:i=1
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="btank_14"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [0, 0, 0]]
+    unit_class:t="aaa_dummy"
+    closed_waypoints:b=no
+
+    props{
+      army:i=1
+      count:i=1
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="btank_15"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [0, 0, 0]]
+    unit_class:t="aaa_dummy"
+    closed_waypoints:b=no
+
+    props{
+      army:i=1
+      count:i=1
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="btank_16"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [0, 0, 0]]
+    unit_class:t="aaa_dummy"
+    closed_waypoints:b=no
+
+    props{
+      army:i=1
+      count:i=1
+    }
+
+    way{
+    }
+  }
+
+  armada{
+    name:t="bplane_01"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [0, 800, 0]]
+    unit_class:t="a-20g"
+    closed_waypoints:b=no
+
+    props{
+      army:i=1
+      count:i=1
+    }
+
+    way{
+    }
+  }
+
+  armada{
+    name:t="bplane_02"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [0, 800, 0]]
+    unit_class:t="a-20g"
+    closed_waypoints:b=no
+
+    props{
+      army:i=1
+      count:i=1
+    }
+
+    way{
+    }
+  }
+
+  armada{
+    name:t="bplane_03"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [0, 800, 0]]
+    unit_class:t="a-20g"
+    closed_waypoints:b=no
+
+    props{
+      army:i=1
+      count:i=1
+    }
+
+    way{
+    }
+  }
+
+  armada{
+    name:t="bplane_04"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [0, 800, 0]]
+    unit_class:t="a-20g"
+    closed_waypoints:b=no
+
+    props{
+      army:i=1
+      count:i=1
+    }
+
+    way{
+    }
+  }
+
+  armada{
+    name:t="bplane_05"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [0, 800, 0]]
+    unit_class:t="a-20g"
+    closed_waypoints:b=no
+
+    props{
+      army:i=1
+      count:i=1
+    }
+
+    way{
+    }
+  }
+
+  armada{
+    name:t="bplane_06"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [0, 800, 0]]
+    unit_class:t="a-20g"
+    closed_waypoints:b=no
+
+    props{
+      army:i=1
+      count:i=1
+    }
+
+    way{
+    }
+  }
+
+  armada{
+    name:t="bplane_07"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [0, 800, 0]]
+    unit_class:t="a-20g"
+    closed_waypoints:b=no
+
+    props{
+      army:i=1
+      count:i=1
+    }
+
+    way{
+    }
+  }
+
+  armada{
+    name:t="bplane_08"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [0, 800, 0]]
+    unit_class:t="a-20g"
+    closed_waypoints:b=no
+
+    props{
+      army:i=1
+      count:i=1
+    }
+
+    way{
+    }
+  }
+
+  armada{
+    name:t="bplane_09"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [0, 800, 0]]
+    unit_class:t="a-20g"
+    closed_waypoints:b=no
+
+    props{
+      army:i=1
+      count:i=1
+    }
+
+    way{
+    }
+  }
+
+  armada{
+    name:t="bplane_10"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [0, 800, 0]]
+    unit_class:t="a-20g"
+    closed_waypoints:b=no
+
+    props{
+      army:i=1
+      count:i=1
+    }
+
+    way{
+    }
+  }
+
+  armada{
+    name:t="bplane_11"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [0, 800, 0]]
+    unit_class:t="a-20g"
+    closed_waypoints:b=no
+
+    props{
+      army:i=1
+      count:i=1
+    }
+
+    way{
+    }
+  }
+
+  armada{
+    name:t="bplane_12"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [0, 800, 0]]
+    unit_class:t="a-20g"
+    closed_waypoints:b=no
+
+    props{
+      army:i=1
+      count:i=1
+    }
+
+    way{
+    }
+  }
+
+  armada{
+    name:t="bplane_13"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [0, 800, 0]]
+    unit_class:t="a-20g"
+    closed_waypoints:b=no
+
+    props{
+      army:i=1
+      count:i=1
+    }
+
+    way{
+    }
+  }
+
+  armada{
+    name:t="bplane_14"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [0, 800, 0]]
+    unit_class:t="a-20g"
+    closed_waypoints:b=no
+
+    props{
+      army:i=1
+      count:i=1
+    }
+
+    way{
+    }
+  }
+
+  armada{
+    name:t="bplane_15"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [0, 800, 0]]
+    unit_class:t="a-20g"
+    closed_waypoints:b=no
+
+    props{
+      army:i=1
+      count:i=1
+    }
+
+    way{
+    }
+  }
+
+  armada{
+    name:t="bplane_16"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [0, 800, 0]]
+    unit_class:t="a-20g"
+    closed_waypoints:b=no
+
+    props{
+      army:i=1
+      count:i=1
+    }
+
+    way{
+    }
+  }
+
+  squad{
+    name:t="PlayerSquad"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [0, 800, 0]]
+
+    props{
+      squad_members:t="atank_01"
+      squad_members:t="atank_02"
+      squad_members:t="atank_03"
+      squad_members:t="atank_04"
+      squad_members:t="atank_05"
+      squad_members:t="atank_06"
+      squad_members:t="atank_07"
+      squad_members:t="atank_08"
+      squad_members:t="atank_09"
+      squad_members:t="atank_10"
+      squad_members:t="atank_11"
+      squad_members:t="atank_12"
+      squad_members:t="atank_13"
+      squad_members:t="atank_14"
+      squad_members:t="atank_15"
+      squad_members:t="atank_16"
+      squad_members:t="aplane_01"
+      squad_members:t="aplane_02"
+      squad_members:t="aplane_03"
+      squad_members:t="aplane_04"
+      squad_members:t="aplane_05"
+      squad_members:t="aplane_06"
+      squad_members:t="aplane_07"
+      squad_members:t="aplane_08"
+      squad_members:t="aplane_09"
+      squad_members:t="aplane_10"
+      squad_members:t="aplane_11"
+      squad_members:t="aplane_12"
+      squad_members:t="aplane_13"
+      squad_members:t="aplane_14"
+      squad_members:t="aplane_15"
+      squad_members:t="aplane_16"
+      squad_members:t="btank_01"
+      squad_members:t="btank_02"
+      squad_members:t="btank_03"
+      squad_members:t="btank_04"
+      squad_members:t="btank_05"
+      squad_members:t="btank_06"
+      squad_members:t="btank_07"
+      squad_members:t="btank_08"
+      squad_members:t="btank_09"
+      squad_members:t="btank_10"
+      squad_members:t="btank_11"
+      squad_members:t="btank_12"
+      squad_members:t="btank_13"
+      squad_members:t="btank_14"
+      squad_members:t="btank_15"
+      squad_members:t="btank_16"
+      squad_members:t="bplane_01"
+      squad_members:t="bplane_02"
+      squad_members:t="bplane_03"
+      squad_members:t="bplane_04"
+      squad_members:t="bplane_05"
+      squad_members:t="bplane_06"
+      squad_members:t="bplane_07"
+      squad_members:t="bplane_08"
+      squad_members:t="bplane_09"
+      squad_members:t="bplane_10"
+      squad_members:t="bplane_11"
+      squad_members:t="bplane_12"
+      squad_members:t="bplane_13"
+      squad_members:t="bplane_14"
+      squad_members:t="bplane_15"
+      squad_members:t="bplane_16"
+    }
+  }
+
+  area_squad{
+    name:t="pvp_A_tank_grp"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [-700, 5, 0]]
+
+    props{
+      squad_members:t="pvp_A_tank_01"
+      squad_members:t="pvp_A_tank_02"
+      squad_members:t="pvp_A_tank_03"
+      squad_members:t="pvp_A_tank_04"
+      squad_members:t="pvp_A_tank_05"
+      squad_members:t="pvp_A_tank_06"
+      squad_members:t="pvp_A_tank_07"
+      squad_members:t="pvp_A_tank_08"
+    }
+  }
+
+  area_squad{
+    name:t="pvp_B_tank_grp"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [700, 5, 0]]
+
+    props{
+      squad_members:t="pvp_B_tank_01"
+      squad_members:t="pvp_B_tank_02"
+      squad_members:t="pvp_B_tank_03"
+      squad_members:t="pvp_B_tank_04"
+      squad_members:t="pvp_B_tank_05"
+      squad_members:t="pvp_B_tank_06"
+      squad_members:t="pvp_B_tank_07"
+      squad_members:t="pvp_B_tank_08"
+    }
+  }
+
+  area_squad{
+    name:t="pvp_A_air_grp"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [-900, 600, 0]]
+
+    props{
+      squad_members:t="pvp_A_air"
+    }
+  }
+
+  area_squad{
+    name:t="pvp_B_air_grp"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [900, 600, 0]]
+
+    props{
+      squad_members:t="pvp_B_air"
+    }
+  }
+
+  area_squad{
+    name:t="chill_A_tank_grp"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [-15150, 5, 15000]]
+
+    props{
+      squad_members:t="chill_A_tank_01"
+      squad_members:t="chill_A_tank_02"
+      squad_members:t="chill_A_tank_03"
+      squad_members:t="chill_A_tank_04"
+      squad_members:t="chill_A_tank_05"
+      squad_members:t="chill_A_tank_06"
+      squad_members:t="chill_A_tank_07"
+      squad_members:t="chill_A_tank_08"
+    }
+  }
+
+  area_squad{
+    name:t="chill_B_tank_grp"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [-14850, 5, 15000]]
+
+    props{
+      squad_members:t="chill_B_tank_01"
+      squad_members:t="chill_B_tank_02"
+      squad_members:t="chill_B_tank_03"
+      squad_members:t="chill_B_tank_04"
+      squad_members:t="chill_B_tank_05"
+      squad_members:t="chill_B_tank_06"
+      squad_members:t="chill_B_tank_07"
+      squad_members:t="chill_B_tank_08"
+    }
+  }
+
+  area_squad{
+    name:t="chill_A_air_grp"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [-15150, 600, 15000]]
+
+    props{
+      squad_members:t="chill_A_air"
+    }
+  }
+
+  area_squad{
+    name:t="chill_B_air_grp"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [-14850, 600, 15000]]
+
+    props{
+      squad_members:t="chill_B_air"
+    }
+  }
+}
+
+areas{
+  pvp_A_tank_01{
+    type:t="Sphere"
+    tm:m=[[8.0, 0, 0.0] [0, 8, 0] [-0.0, 0, 8.0] [-700, 5, -77.0]]
+
+    props{
+    }
+  }
+
+  pvp_A_tank_02{
+    type:t="Sphere"
+    tm:m=[[8.0, 0, 0.0] [0, 8, 0] [-0.0, 0, 8.0] [-700, 5, -55.0]]
+
+    props{
+    }
+  }
+
+  pvp_A_tank_03{
+    type:t="Sphere"
+    tm:m=[[8.0, 0, 0.0] [0, 8, 0] [-0.0, 0, 8.0] [-700, 5, -33.0]]
+
+    props{
+    }
+  }
+
+  pvp_A_tank_04{
+    type:t="Sphere"
+    tm:m=[[8.0, 0, 0.0] [0, 8, 0] [-0.0, 0, 8.0] [-700, 5, -11.0]]
+
+    props{
+    }
+  }
+
+  pvp_A_tank_05{
+    type:t="Sphere"
+    tm:m=[[8.0, 0, 0.0] [0, 8, 0] [-0.0, 0, 8.0] [-700, 5, 11.0]]
+
+    props{
+    }
+  }
+
+  pvp_A_tank_06{
+    type:t="Sphere"
+    tm:m=[[8.0, 0, 0.0] [0, 8, 0] [-0.0, 0, 8.0] [-700, 5, 33.0]]
+
+    props{
+    }
+  }
+
+  pvp_A_tank_07{
+    type:t="Sphere"
+    tm:m=[[8.0, 0, 0.0] [0, 8, 0] [-0.0, 0, 8.0] [-700, 5, 55.0]]
+
+    props{
+    }
+  }
+
+  pvp_A_tank_08{
+    type:t="Sphere"
+    tm:m=[[8.0, 0, 0.0] [0, 8, 0] [-0.0, 0, 8.0] [-700, 5, 77.0]]
+
+    props{
+    }
+  }
+
+  pvp_B_tank_01{
+    type:t="Sphere"
+    tm:m=[[8.0, 0, 0.0] [0, 8, 0] [-0.0, 0, 8.0] [700, 5, -77.0]]
+
+    props{
+    }
+  }
+
+  pvp_B_tank_02{
+    type:t="Sphere"
+    tm:m=[[8.0, 0, 0.0] [0, 8, 0] [-0.0, 0, 8.0] [700, 5, -55.0]]
+
+    props{
+    }
+  }
+
+  pvp_B_tank_03{
+    type:t="Sphere"
+    tm:m=[[8.0, 0, 0.0] [0, 8, 0] [-0.0, 0, 8.0] [700, 5, -33.0]]
+
+    props{
+    }
+  }
+
+  pvp_B_tank_04{
+    type:t="Sphere"
+    tm:m=[[8.0, 0, 0.0] [0, 8, 0] [-0.0, 0, 8.0] [700, 5, -11.0]]
+
+    props{
+    }
+  }
+
+  pvp_B_tank_05{
+    type:t="Sphere"
+    tm:m=[[8.0, 0, 0.0] [0, 8, 0] [-0.0, 0, 8.0] [700, 5, 11.0]]
+
+    props{
+    }
+  }
+
+  pvp_B_tank_06{
+    type:t="Sphere"
+    tm:m=[[8.0, 0, 0.0] [0, 8, 0] [-0.0, 0, 8.0] [700, 5, 33.0]]
+
+    props{
+    }
+  }
+
+  pvp_B_tank_07{
+    type:t="Sphere"
+    tm:m=[[8.0, 0, 0.0] [0, 8, 0] [-0.0, 0, 8.0] [700, 5, 55.0]]
+
+    props{
+    }
+  }
+
+  pvp_B_tank_08{
+    type:t="Sphere"
+    tm:m=[[8.0, 0, 0.0] [0, 8, 0] [-0.0, 0, 8.0] [700, 5, 77.0]]
+
+    props{
+    }
+  }
+
+  pvp_A_air{
+    type:t="Sphere"
+    tm:m=[[50.0, 0, 0.0] [0, 50, 0] [-0.0, 0, 50.0] [-900, 600, 0]]
+
+    props{
+    }
+  }
+
+  pvp_B_air{
+    type:t="Sphere"
+    tm:m=[[50.0, 0, 0.0] [0, 50, 0] [-0.0, 0, 50.0] [900, 600, 0]]
+
+    props{
+    }
+  }
+
+  chill_A_tank_01{
+    type:t="Sphere"
+    tm:m=[[8.0, 0, 0.0] [0, 8, 0] [-0.0, 0, 8.0] [-15227.0, 5, 15000]]
+
+    props{
+    }
+  }
+
+  chill_A_tank_02{
+    type:t="Sphere"
+    tm:m=[[8.0, 0, 0.0] [0, 8, 0] [-0.0, 0, 8.0] [-15205.0, 5, 15000]]
+
+    props{
+    }
+  }
+
+  chill_A_tank_03{
+    type:t="Sphere"
+    tm:m=[[8.0, 0, 0.0] [0, 8, 0] [-0.0, 0, 8.0] [-15183.0, 5, 15000]]
+
+    props{
+    }
+  }
+
+  chill_A_tank_04{
+    type:t="Sphere"
+    tm:m=[[8.0, 0, 0.0] [0, 8, 0] [-0.0, 0, 8.0] [-15161.0, 5, 15000]]
+
+    props{
+    }
+  }
+
+  chill_A_tank_05{
+    type:t="Sphere"
+    tm:m=[[8.0, 0, 0.0] [0, 8, 0] [-0.0, 0, 8.0] [-15139.0, 5, 15000]]
+
+    props{
+    }
+  }
+
+  chill_A_tank_06{
+    type:t="Sphere"
+    tm:m=[[8.0, 0, 0.0] [0, 8, 0] [-0.0, 0, 8.0] [-15117.0, 5, 15000]]
+
+    props{
+    }
+  }
+
+  chill_A_tank_07{
+    type:t="Sphere"
+    tm:m=[[8.0, 0, 0.0] [0, 8, 0] [-0.0, 0, 8.0] [-15095.0, 5, 15000]]
+
+    props{
+    }
+  }
+
+  chill_A_tank_08{
+    type:t="Sphere"
+    tm:m=[[8.0, 0, 0.0] [0, 8, 0] [-0.0, 0, 8.0] [-15073.0, 5, 15000]]
+
+    props{
+    }
+  }
+
+  chill_B_tank_01{
+    type:t="Sphere"
+    tm:m=[[8.0, 0, 0.0] [0, 8, 0] [-0.0, 0, 8.0] [-14927.0, 5, 15000]]
+
+    props{
+    }
+  }
+
+  chill_B_tank_02{
+    type:t="Sphere"
+    tm:m=[[8.0, 0, 0.0] [0, 8, 0] [-0.0, 0, 8.0] [-14905.0, 5, 15000]]
+
+    props{
+    }
+  }
+
+  chill_B_tank_03{
+    type:t="Sphere"
+    tm:m=[[8.0, 0, 0.0] [0, 8, 0] [-0.0, 0, 8.0] [-14883.0, 5, 15000]]
+
+    props{
+    }
+  }
+
+  chill_B_tank_04{
+    type:t="Sphere"
+    tm:m=[[8.0, 0, 0.0] [0, 8, 0] [-0.0, 0, 8.0] [-14861.0, 5, 15000]]
+
+    props{
+    }
+  }
+
+  chill_B_tank_05{
+    type:t="Sphere"
+    tm:m=[[8.0, 0, 0.0] [0, 8, 0] [-0.0, 0, 8.0] [-14839.0, 5, 15000]]
+
+    props{
+    }
+  }
+
+  chill_B_tank_06{
+    type:t="Sphere"
+    tm:m=[[8.0, 0, 0.0] [0, 8, 0] [-0.0, 0, 8.0] [-14817.0, 5, 15000]]
+
+    props{
+    }
+  }
+
+  chill_B_tank_07{
+    type:t="Sphere"
+    tm:m=[[8.0, 0, 0.0] [0, 8, 0] [-0.0, 0, 8.0] [-14795.0, 5, 15000]]
+
+    props{
+    }
+  }
+
+  chill_B_tank_08{
+    type:t="Sphere"
+    tm:m=[[8.0, 0, 0.0] [0, 8, 0] [-0.0, 0, 8.0] [-14773.0, 5, 15000]]
+
+    props{
+    }
+  }
+
+  chill_A_air{
+    type:t="Sphere"
+    tm:m=[[50.0, 0, 0.0] [0, 50, 0] [-0.0, 0, 50.0] [-15150, 600, 15000]]
+
+    props{
+    }
+  }
+
+  chill_B_air{
+    type:t="Sphere"
+    tm:m=[[50.0, 0, 0.0] [0, 50, 0] [-0.0, 0, 50.0] [-14850, 600, 15000]]
+
+    props{
+    }
+  }
+
+  chill_zone{
+    type:t="Sphere"
+    tm:m=[[25333.0, 0, 0.0] [0, 25333, 0] [-0.0, 0, 25333.0] [-15000, 5, 15000]]
+
+    props{
+    }
+  }
+
+  battle_area{
+    type:t="Box"
+    tm:m=[[90000.0, 0, 0.0] [0, 15000, 0] [-0.0, 0, 90000.0] [0, 500, 0]]
+
+    props{
+    }
+  }
+
+  discord_marker_01{
+    type:t="Point"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [-1200, 5, 800]]
+
+    props{
+    }
+  }
+
+  discord_marker_02{
+    type:t="Point"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [-300, 5, 1300]]
+
+    props{
+    }
+  }
+
+  discord_marker_03{
+    type:t="Point"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [500, 5, 1100]]
+
+    props{
+    }
+  }
+
+  discord_marker_04{
+    type:t="Point"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [1300, 5, 600]]
+
+    props{
+    }
+  }
+
+  discord_marker_05{
+    type:t="Point"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [1500, 5, -500]]
+
+    props{
+    }
+  }
+
+  discord_marker_06{
+    type:t="Point"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [700, 5, -1200]]
+
+    props{
+    }
+  }
+
+  discord_marker_07{
+    type:t="Point"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [-600, 5, -900]]
+
+    props{
+    }
+  }
+
+  discord_marker_08{
+    type:t="Point"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [-1400, 5, -300]]
+
+    props{
+    }
+  }
+}
