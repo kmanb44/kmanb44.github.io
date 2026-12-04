@@ -4,33 +4,50 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>kmanb</title>
+    <title>kmanb — videos, code, &amp; projects</title>
     <meta name="description"
-        content="kmanb — I make War Thunder and Ace Combat videos and write code. Projects, links, and what I'm up to.">
+        content="kmanb — War Thunder and Ace Combat videos, plane & anime edits, automation code, Discord servers, and bots.">
     <meta property="og:title" content="kmanb">
-    <meta property="og:description" content="Videos, code, and projects.">
-    <meta name="theme-color" content="#14130f">
+    <meta property="og:description" content="Videos, code, Discord servers, bots, and projects.">
+    <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0e0f12" media="(prefers-color-scheme: dark)">
 
     <style>
         :root {
-            --bg: #f6f3ec;
-            --fg: #1c1b17;
-            --muted: #6b675c;
-            --line: #ddd8ca;
-            --accent: #c2410c;
-            --panel: #efebe0;
+            color-scheme: light dark;
+            --bg: #f4f1ea;
+            --surface: #ece8de;
+            --surface-hover: #e4dfd3;
+            --fg: #161614;
+            --muted: #66635a;
+            --line: #d6d0c2;
+            --line-strong: #bdb5a3;
+            --accent: #d94e1f;
+            --accent-soft: rgba(217, 78, 31, 0.1);
+            --dot-offline: #8a8576;
+            --dot-online: #2e9e5b;
+            --dot-idle: #d19a1f;
+            --dot-dnd: #c0392b;
             --mono: ui-monospace, "SF Mono", "Cascadia Code", Consolas, Menlo, monospace;
             --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            --radius: 6px;
         }
 
         @media (prefers-color-scheme: dark) {
             :root {
-                --bg: #14130f;
-                --fg: #ebe7da;
-                --muted: #958f7f;
-                --line: #2a2822;
-                --accent: #f08a4b;
-                --panel: #1b1a15;
+                --bg: #0e0f12;
+                --surface: #15171c;
+                --surface-hover: #1c1f26;
+                --fg: #ece9e0;
+                --muted: #8e929c;
+                --line: #23262e;
+                --line-strong: #343844;
+                --accent: #ff6b35;
+                --accent-soft: rgba(255, 107, 53, 0.12);
+                --dot-offline: #6e737f;
+                --dot-online: #3dd67c;
+                --dot-idle: #f0b429;
+                --dot-dnd: #ef4444;
             }
         }
 
@@ -42,6 +59,7 @@
 
         html {
             -webkit-text-size-adjust: 100%;
+            scroll-behavior: smooth;
         }
 
         body {
@@ -49,14 +67,39 @@
             color: var(--fg);
             font-family: var(--sans);
             line-height: 1.6;
-            font-size: 17px;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        ::selection {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+            top: 0;
+            background: var(--fg);
+            color: var(--bg);
+            padding: 8px 14px;
+            font-family: var(--mono);
+            font-size: 0.85rem;
+            z-index: 100;
+            text-decoration: none;
+        }
+
+        .skip-link:focus {
+            left: 16px;
+            top: 16px;
         }
 
         a {
             color: inherit;
-            text-decoration-color: var(--line);
-            text-decoration-thickness: 2px;
+            text-decoration-color: var(--line-strong);
+            text-decoration-thickness: 1.5px;
             text-underline-offset: 3px;
+            transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease, text-decoration-color 0.15s ease;
         }
 
         a:hover {
@@ -64,87 +107,160 @@
             text-decoration-color: var(--accent);
         }
 
-        .wrap {
-            max-width: 680px;
-            margin: 0 auto;
-            padding: 0 20px;
+        a:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
+            border-radius: 3px;
         }
 
-        /* top bar */
+        .wrap {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ---------- Top Bar ---------- */
         .top {
             display: flex;
             justify-content: space-between;
-            align-items: baseline;
-            padding: 28px 0 0;
+            align-items: center;
+            padding: 24px 0;
+            border-bottom: 1px solid var(--line);
             font-family: var(--mono);
-            font-size: 0.9rem;
+            font-size: 0.85rem;
         }
 
-        .top a {
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
             text-decoration: none;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            font-size: 0.95rem;
+        }
+
+        .brand-tag {
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: var(--accent);
+            background: var(--accent-soft);
+            padding: 2px 7px;
+            border-radius: 3px;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
         }
 
         .top nav {
             display: flex;
-            gap: 20px;
+            gap: 22px;
             color: var(--muted);
+            flex-wrap: wrap;
         }
 
-        /* intro */
-        .intro {
-            padding: 72px 0 56px;
+        .top nav a {
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        /* ---------- Hero ---------- */
+        .hero {
+            display: grid;
+            grid-template-columns: 1.35fr 0.9fr;
+            gap: 36px;
+            align-items: end;
+            padding: 64px 0 52px;
+        }
+
+        .hero-aside {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
         }
 
         h1 {
-            font-size: clamp(2.2rem, 7vw, 3.2rem);
-            line-height: 1.1;
-            font-weight: 700;
-            letter-spacing: -0.03em;
-            margin-bottom: 20px;
+            font-size: clamp(2.4rem, 6vw, 3.6rem);
+            line-height: 1.04;
+            font-weight: 800;
+            letter-spacing: -0.035em;
+            margin-bottom: 18px;
         }
 
-        .intro p {
-            max-width: 540px;
+        .hero-copy p {
             color: var(--muted);
+            max-width: 520px;
+            font-size: 1.05rem;
         }
 
-        .intro p+p {
-            margin-top: 12px;
+        .hero-copy p+p {
+            margin-top: 10px;
         }
 
-        .intro p strong {
+        .hero-copy strong {
             color: var(--fg);
             font-weight: 600;
         }
 
-        /* sections */
-        section {
-            padding: 36px 0;
-            border-top: 1px solid var(--line);
+        .quick-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 24px;
         }
 
-        h2 {
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
             font-family: var(--mono);
             font-size: 0.8rem;
-            font-weight: 500;
+            padding: 6px 12px;
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            background: var(--surface);
+            text-decoration: none;
+            color: var(--fg);
+        }
+
+        .pill:hover {
+            border-color: var(--accent);
+            background: var(--accent-soft);
+            color: var(--accent);
+        }
+
+        /* ---------- Presence Card ---------- */
+        .presence-card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 18px 20px;
+        }
+
+        .presence-label {
+            font-family: var(--mono);
+            font-size: 0.7rem;
             text-transform: uppercase;
             letter-spacing: 0.12em;
             color: var(--muted);
-            margin-bottom: 20px;
+            margin-bottom: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
 
-        /* presence */
-        .presence {
+        .presence-body {
             display: flex;
             align-items: center;
             gap: 14px;
         }
 
-        .presence img {
-            width: 48px;
-            height: 48px;
+        .presence-body img {
+            width: 52px;
+            height: 52px;
             border-radius: 50%;
-            background: var(--panel);
+            background: var(--bg);
+            border: 1px solid var(--line);
+            flex-shrink: 0;
         }
 
         .dot {
@@ -152,75 +268,189 @@
             width: 9px;
             height: 9px;
             border-radius: 50%;
-            background: #8a8576;
-            margin-right: 7px;
+            background: var(--dot-offline);
+            flex-shrink: 0;
         }
 
-        .dot.online {
-            background: #3f9d5e;
-        }
+        .dot.online { background: var(--dot-online); }
+        .dot.idle { background: var(--dot-idle); }
+        .dot.dnd { background: var(--dot-dnd); }
 
-        .dot.idle {
-            background: #d19a1f;
-        }
-
-        .dot.dnd {
-            background: #c0392b;
-        }
-
-        .presence .name {
-            font-weight: 600;
-        }
-
-        .presence .sub {
-            color: var(--muted);
-            font-size: 0.92rem;
-        }
-
-        /* projects */
-        .repos {
-            list-style: none;
-        }
-
-        .repo {
-            display: block;
-            padding: 16px 0;
-            border-bottom: 1px solid var(--line);
-            text-decoration: none;
-        }
-
-        .repo:first-child {
-            padding-top: 0;
-        }
-
-        .repo:hover .repo-name {
-            color: var(--accent);
-        }
-
-        .repo-head {
+        .presence-name {
             display: flex;
-            justify-content: space-between;
-            gap: 12px;
-            align-items: baseline;
-        }
-
-        .repo-name {
-            font-family: var(--mono);
+            align-items: center;
+            gap: 8px;
             font-weight: 600;
             font-size: 1rem;
         }
 
-        .repo-meta {
+        .presence-sub {
+            color: var(--muted);
+            font-size: 0.88rem;
+            margin-top: 2px;
+            word-break: break-word;
+        }
+
+        /* ---------- Sections ---------- */
+        section {
+            padding: 44px 0;
+            border-top: 1px solid var(--line);
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 24px;
+            gap: 16px;
+        }
+
+        h2 {
             font-family: var(--mono);
-            font-size: 0.78rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--muted);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h2 .num {
+            color: var(--accent);
+        }
+
+        .section-action {
+            font-family: var(--mono);
+            font-size: 0.8rem;
+            color: var(--muted);
+            text-decoration: none;
+        }
+
+        /* ---------- Card Grids ---------- */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 18px 20px;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            text-decoration: none;
+            min-height: 108px;
+        }
+
+        .card:hover {
+            border-color: var(--accent);
+            background: var(--surface-hover);
+        }
+
+        .card:hover .card-title {
+            color: var(--accent);
+        }
+
+        .card-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 10px;
+            margin-bottom: 6px;
+        }
+
+        .card-title {
+            font-family: var(--mono);
+            font-weight: 600;
+            font-size: 0.96rem;
+            color: var(--fg);
+            transition: color 0.15s ease;
+        }
+
+        .card-meta {
+            font-family: var(--mono);
+            font-size: 0.74rem;
             color: var(--muted);
             white-space: nowrap;
         }
 
-        .repo-desc {
+        .card-desc {
             color: var(--muted);
+            font-size: 0.9rem;
+            line-height: 1.45;
+        }
+
+        .card-badge {
+            display: inline-block;
+            font-family: var(--mono);
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 2px 6px;
+            border-radius: 3px;
+            background: var(--accent-soft);
+            color: var(--accent);
+        }
+
+        /* ---------- Social Cards ---------- */
+        .social-card {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            padding: 16px 18px;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            text-decoration: none;
+        }
+
+        .social-card:hover {
+            border-color: var(--accent);
+            background: var(--surface-hover);
+        }
+
+        .social-card:hover .social-name {
+            color: var(--accent);
+        }
+
+        .social-platform {
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--muted);
+        }
+
+        .social-name {
+            font-family: var(--mono);
+            font-weight: 600;
             font-size: 0.95rem;
-            margin-top: 2px;
+            transition: color 0.15s ease;
+        }
+
+        .social-note {
+            font-size: 0.82rem;
+            color: var(--muted);
+        }
+
+        /* ---------- Skeleton & States ---------- */
+        .skeleton {
+            height: 108px;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            animation: pulse 1.4s ease-in-out infinite;
         }
 
         .note {
@@ -228,56 +458,14 @@
             font-size: 0.95rem;
         }
 
-        .more {
-            display: inline-block;
-            margin-top: 16px;
-            font-family: var(--mono);
-            font-size: 0.85rem;
-        }
-
-        .skeleton {
-            height: 44px;
-            margin-bottom: 14px;
-            background: var(--panel);
-            border-radius: 4px;
-            animation: pulse 1.4s ease-in-out infinite;
-        }
-
         @keyframes pulse {
-            50% {
-                opacity: 0.5;
-            }
+            50% { opacity: 0.5; }
         }
 
-        @media (prefers-reduced-motion: reduce) {
-            .skeleton {
-                animation: none;
-            }
-        }
-
-        .links {
-            list-style: none;
-        }
-
-        .links li {
-            display: flex;
-            gap: 16px;
-            padding: 6px 0;
-        }
-
-        .links .k {
-            font-family: var(--mono);
-            font-size: 0.85rem;
-            color: var(--muted);
-            width: 90px;
-            flex-shrink: 0;
-            padding-top: 2px;
-        }
-
-        /* footer */
+        /* ---------- Footer ---------- */
         footer {
-            margin-top: 24px;
-            padding: 24px 0 36px;
+            margin-top: 16px;
+            padding: 28px 0 40px;
             border-top: 1px solid var(--line);
             display: flex;
             justify-content: space-between;
@@ -291,97 +479,207 @@
             color: var(--muted);
             text-decoration: none;
             border: 1px solid var(--line);
-            border-radius: 3px;
-            padding: 2px 8px;
-            opacity: 0.7;
+            border-radius: 4px;
+            padding: 3px 10px;
+            opacity: 0.75;
         }
 
         footer a.admin:hover {
             opacity: 1;
             border-color: var(--accent);
+            color: var(--accent);
         }
 
-        @media (max-width: 480px) {
-            .repo-head {
-                flex-direction: column;
-                gap: 0;
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .skeleton { animation: none; }
+            a, .card-title, .social-name { transition: none; }
+        }
+
+        @media (max-width: 780px) {
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 44px 0 36px;
+                gap: 28px;
             }
 
-            .links .k {
-                width: 74px;
+            .grid-4 {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 540px) {
+            .top {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .grid-2,
+            .grid-4 {
+                grid-template-columns: 1fr;
             }
         }
     </style>
 </head>
 
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
     <div class="wrap">
         <header class="top">
-            <a href="index.html"><strong>kmanb</strong></a>
-            <nav>
+            <a class="brand" href="index.html">
+                <span>kmanb</span>
+                <span class="brand-tag">callsign</span>
+            </a>
+            <nav aria-label="Primary">
                 <a href="#projects">projects</a>
-                <a href="#servers">discord</a>
+                <a href="#servers">servers</a>
+                <a href="#bots">bots</a>
                 <a href="#links">links</a>
                 <a href="blog/kmanGPT.html">blog</a>
             </nav>
         </header>
 
-        <div class="intro">
-            <h1>hi im kman</h1>
-            <p>I make <strong>War Thunder and Ace Combat</strong> videos on YouTube, throw together plane and anime
-                edits, and write code when something is annoying enough to automate.</p>
-            <p>This is where I keep my projects and the places you can find me.</p>
-        </div>
-
-        <section id="now">
-            <h2>Right now</h2>
-            <div class="presence">
-                <img id="discord-avatar" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="">
-                <div>
-                    <div class="name"><span id="discord-dot" class="dot"></span><span id="discord-name">kmanb</span>
+        <main id="main">
+            <div class="hero">
+                <div class="hero-copy">
+                    <h1>hi im kman</h1>
+                    <p>I make <strong>War Thunder and Ace Combat</strong> videos on YouTube, throw together plane and anime edits, and write code when something is annoying enough to automate.</p>
+                    <p>This is where I keep my GitHub projects, Discord servers, bots, and everywhere else you can find me.</p>
+                    <div class="quick-links">
+                        <a class="pill" href="https://www.youtube.com/@kmanb/" target="_blank" rel="noopener">YouTube</a>
+                        <a class="pill" href="https://github.com/kmanb44" target="_blank" rel="noopener">GitHub</a>
+                        <a class="pill" href="https://steamcommunity.com/id/kmanb/" target="_blank" rel="noopener">Steam</a>
+                        <a class="pill" href="https://x.com/_kmanb" target="_blank" rel="noopener">Twitter</a>
+                        <a class="pill" href="https://listenbrainz.org/user/kmanb/" target="_blank" rel="noopener">ListenBrainz</a>
                     </div>
-                    <div id="discord-line" class="sub">Checking Discord…</div>
+                </div>
+
+                <div class="hero-aside">
+                    <aside class="presence-card" aria-label="Discord status">
+                        <div class="presence-label">
+                            <span>Right now</span>
+                            <span>Discord</span>
+                        </div>
+                        <div class="presence-body">
+                            <img id="discord-avatar" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="" width="52" height="52" decoding="async">
+                            <div>
+                                <div class="presence-name">
+                                    <span id="discord-dot" class="dot" aria-hidden="true"></span>
+                                    <span id="discord-name">kmanb</span>
+                                </div>
+                                <div id="discord-line" class="presence-sub" aria-live="polite">Checking Discord…</div>
+                            </div>
+                        </div>
+                    </aside>
+
+                    <aside class="presence-card" aria-label="ListenBrainz status">
+                        <div class="presence-label">
+                            <span id="lb-state">Listening</span>
+                            <a href="https://listenbrainz.org/user/kmanb/" target="_blank" rel="noopener" style="text-decoration: none; color: inherit;">ListenBrainz &rarr;</a>
+                        </div>
+                        <div class="presence-name">
+                            <span id="lb-dot" class="dot" aria-hidden="true"></span>
+                            <span id="lb-track">Checking ListenBrainz…</span>
+                        </div>
+                        <div id="lb-artist" class="presence-sub" aria-live="polite"></div>
+                    </aside>
                 </div>
             </div>
-        </section>
 
+            <section id="projects">
+                <div class="section-head">
+                    <h2><span class="num">01</span> GitHub Projects</h2>
+                    <a class="section-action" href="https://github.com/kmanb44?tab=repositories" target="_blank" rel="noopener">all repos <span aria-hidden="true">&rarr;</span></a>
+                </div>
+                <div id="repos" class="grid-2" aria-live="polite" aria-busy="true">
+                    <div class="skeleton" aria-hidden="true"></div>
+                    <div class="skeleton" aria-hidden="true"></div>
+                    <div class="skeleton" aria-hidden="true"></div>
+                    <div class="skeleton" aria-hidden="true"></div>
+                </div>
+            </section>
 
-        <section id="projects">
-            <h2>Projects</h2>
-            <div id="repos">
-                <div class="skeleton"></div>
-                <div class="skeleton"></div>
-                <div class="skeleton"></div>
-            </div>
-            <a class="more" href="https://github.com/kmanb44?tab=repositories" target="_blank" rel="noopener">all repos
-                on GitHub &rarr;</a>
-        </section>
-
-        <section id="servers">
-            <h2>Discord servers</h2>
-            <ul class="repos">
-                <!-- Add more servers by copying one <li> block -->
-                <li>
-                    <a class="repo" href="https://discord.gg/seBfHeNXB3" target="_blank" rel="noopener">
-                        <div class="repo-head"><span class="repo-name">kmanb's server</span><span
-                                class="repo-meta">mine</span></div>
-                        <div class="repo-desc">Planes, Ace Combat, edits, and sharing stuff.</div>
+            <section id="servers">
+                <div class="section-head">
+                    <h2><span class="num">02</span> Discord Servers</h2>
+                </div>
+                <div class="grid-2">
+                    <a class="card" href="https://discord.gg/seBfHeNXB3" target="_blank" rel="noopener">
+                        <div>
+                            <div class="card-head">
+                                <span class="card-title">kmanb's server</span>
+                                <span class="card-badge">main</span>
+                            </div>
+                            <p class="card-desc">Planes, Ace Combat, edits, and sharing stuff.</p>
+                        </div>
                     </a>
-                </li>
-            </ul>
-        </section>
+                    <a class="card" href="https://discord.gg/wscXCAfsRv" target="_blank" rel="noopener">
+                        <div>
+                            <div class="card-head">
+                                <span class="card-title">Server Hub</span>
+                                <span class="card-badge">directory</span>
+                            </div>
+                            <p class="card-desc">Central hub linking out to all my other Discord servers.</p>
+                        </div>
+                    </a>
+                    <!-- Add more Discord servers by copying an <a class="card"> block -->
+                </div>
+            </section>
 
-        <section id="links">
-            <h2>Elsewhere</h2>
-            <ul class="links">
-                <li><span class="k">YouTube</span><span><a href="https://www.youtube.com/@kmanb/" target="_blank"
-                            rel="noopener">@kmanb</a> — flight sim and aviation videos, edits</span></li>
-                <li><span class="k">GitHub</span><span><a href="https://github.com/kmanb44" target="_blank"
-                            rel="noopener">kmanb44</a></span></li>
-                <li><span class="k">Writing</span><span><a href="blog/kmanGPT.html">kmanGPT dev logs</a> — notes on a
-                        side project</span></li>
-            </ul>
-        </section>
+            <section id="bots">
+                <div class="section-head">
+                    <h2><span class="num">03</span> Discord Bots</h2>
+                </div>
+                <div class="grid-2">
+                    <a class="card" href="https://github.com/kmanb44" target="_blank" rel="noopener">
+                        <div>
+                            <div class="card-head">
+                                <span class="card-title">Bot Slot</span>
+                                <span class="card-badge">discord.js / py</span>
+                            </div>
+                            <p class="card-desc">Add your Discord bot here — link to its GitHub repo or invite URL.</p>
+                        </div>
+                    </a>
+                    <!-- Add more Discord bots by copying an <a class="card"> block -->
+                </div>
+            </section>
+
+            <section id="links">
+                <div class="section-head">
+                    <h2><span class="num">04</span> Elsewhere</h2>
+                    <a class="section-action" href="blog/kmanGPT.html">kmanGPT dev logs <span aria-hidden="true">&rarr;</span></a>
+                </div>
+                <div class="grid-4">
+                    <a class="social-card" href="https://www.youtube.com/@kmanb/" target="_blank" rel="noopener">
+                        <span class="social-platform">YouTube</span>
+                        <span class="social-name">@kmanb</span>
+                        <span class="social-note">Flight sim &amp; edits</span>
+                    </a>
+                    <a class="social-card" href="https://github.com/kmanb44" target="_blank" rel="noopener">
+                        <span class="social-platform">GitHub</span>
+                        <span class="social-name">kmanb44</span>
+                        <span class="social-note">Code &amp; tools</span>
+                    </a>
+                    <a class="social-card" href="https://steamcommunity.com/id/kmanb/" target="_blank" rel="noopener">
+                        <span class="social-platform">Steam</span>
+                        <span class="social-name">kmanb</span>
+                        <span class="social-note">Games &amp; profile</span>
+                    </a>
+                    <a class="social-card" href="https://x.com/_kmanb" target="_blank" rel="noopener">
+                        <span class="social-platform">Twitter</span>
+                        <span class="social-name">@_kmanb</span>
+                        <span class="social-note">Updates &amp; clips</span>
+                    </a>
+                    <a class="social-card" href="https://listenbrainz.org/user/kmanb/" target="_blank" rel="noopener">
+                        <span class="social-platform">ListenBrainz</span>
+                        <span class="social-name">kmanb</span>
+                        <span class="social-note">Scrobbles &amp; music</span>
+                    </a>
+                </div>
+            </section>
+        </main>
 
         <footer>
             <span>&copy; 2026 kmanb</span>
@@ -392,6 +690,7 @@
     <script>
         const DISCORD_ID = '526776820926775296';
         const GH_USER = 'kmanb44';
+        const LB_USER = 'kmanb';
 
         /* ---------- Discord presence (Lanyard) ---------- */
         async function fetchDiscordStatus() {
@@ -436,43 +735,45 @@
 
         function renderRepos(repos) {
             const box = document.getElementById('repos');
+            box.setAttribute('aria-busy', 'false');
             box.replaceChildren();
             if (!repos.length) {
                 box.innerHTML = '<p class="note">Nothing public yet.</p>';
                 return;
             }
-            const ul = document.createElement('ul');
-            ul.className = 'repos';
             for (const r of repos) {
-                const li = document.createElement('li');
                 const a = document.createElement('a');
-                a.className = 'repo';
+                a.className = 'card';
                 a.href = r.html_url;
                 a.target = '_blank';
                 a.rel = 'noopener';
 
+                const top = document.createElement('div');
                 const head = document.createElement('div');
-                head.className = 'repo-head';
+                head.className = 'card-head';
+
                 const n = document.createElement('span');
-                n.className = 'repo-name';
+                n.className = 'card-title';
                 n.textContent = r.name;
+
                 const m = document.createElement('span');
-                m.className = 'repo-meta';
+                m.className = 'card-meta';
                 m.textContent = [r.language, r.stargazers_count ? '★ ' + r.stargazers_count : '', timeAgo(r.pushed_at)]
                     .filter(Boolean).join(' · ');
+
                 head.append(n, m);
-                a.append(head);
+                top.append(head);
 
                 if (r.description) {
-                    const d = document.createElement('div');
-                    d.className = 'repo-desc';
+                    const d = document.createElement('p');
+                    d.className = 'card-desc';
                     d.textContent = r.description;
-                    a.append(d);
+                    top.append(d);
                 }
-                li.append(a);
-                ul.append(li);
+
+                a.append(top);
+                box.append(a);
             }
-            box.append(ul);
         }
 
         async function fetchRepos() {
@@ -495,12 +796,62 @@
                 renderRepos(repos);
             } catch (err) {
                 console.error(err);
+                box.setAttribute('aria-busy', 'false');
                 box.innerHTML = `<p class="note">Couldn't load repos right now. They're all on <a href="https://github.com/${GH_USER}" target="_blank" rel="noopener">GitHub</a>.</p>`;
             }
         }
 
+        /* ---------- ListenBrainz live status ---------- */
+        async function fetchListenBrainz() {
+            const state = document.getElementById('lb-state');
+            const dot = document.getElementById('lb-dot');
+            const track = document.getElementById('lb-track');
+            const artist = document.getElementById('lb-artist');
+
+            try {
+                const nowRes = await fetch(`https://api.listenbrainz.org/1/user/${LB_USER}/playing-now`);
+                if (!nowRes.ok) throw new Error('lb ' + nowRes.status);
+                const nowData = await nowRes.json();
+                const nowListens = nowData?.payload?.listens || [];
+
+                if (nowData?.payload?.playing_now && nowListens.length) {
+                    const meta = nowListens[0].track_metadata || {};
+                    state.textContent = 'Now playing';
+                    dot.className = 'dot online';
+                    track.textContent = meta.track_name || 'Unknown track';
+                    artist.textContent = [meta.artist_name, meta.release_name].filter(Boolean).join(' · ');
+                    return;
+                }
+
+                const recentRes = await fetch(`https://api.listenbrainz.org/1/user/${LB_USER}/listens?count=1`);
+                if (!recentRes.ok) throw new Error('lb recent ' + recentRes.status);
+                const recentData = await recentRes.json();
+                const recent = recentData?.payload?.listens || [];
+
+                if (recent.length) {
+                    const meta = recent[0].track_metadata || {};
+                    state.textContent = 'Last played';
+                    dot.className = 'dot';
+                    track.textContent = meta.track_name || 'Unknown track';
+                    artist.textContent = [meta.artist_name, meta.release_name].filter(Boolean).join(' · ');
+                } else {
+                    state.textContent = 'ListenBrainz';
+                    dot.className = 'dot';
+                    track.textContent = 'Nothing played yet';
+                    artist.textContent = '';
+                }
+            } catch (err) {
+                console.error(err);
+                dot.className = 'dot';
+                track.textContent = 'Status unavailable';
+                artist.textContent = '';
+            }
+        }
+
         fetchDiscordStatus();
+        fetchListenBrainz();
         setInterval(fetchDiscordStatus, 30000);
+        setInterval(fetchListenBrainz, 30000);
         fetchRepos();
     </script>
 </body>
