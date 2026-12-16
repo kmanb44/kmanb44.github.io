@@ -351,6 +351,90 @@ triggers{
           type_aa_fighter:b=yes
         }
       }
+      missionMarkAsRespawnPoint{
+        target:t="pvp_A_heli_grp"
+        offset:p3=0, 0, 0
+        canSpawnOnNeutral:b=no
+        removeAreas:b=no
+        useExisting:b=no
+        isUnit:b=no
+        isAirfield:b=no
+        isStrictSpawn:b=no
+        spawnEffect:b=no
+        team:t="A"
+        loc_name:t="PvP Port - Team A (heli)"
+        isIndividual:b=yes
+        showOnMap:b=yes
+        radius:r=-1
+        tags{
+          helicopter:b=yes
+          type_attack_helicopter:b=yes
+          type_utility_helicopter:b=yes
+        }
+      }
+      missionMarkAsRespawnPoint{
+        target:t="pvp_B_heli_grp"
+        offset:p3=0, 0, 0
+        canSpawnOnNeutral:b=no
+        removeAreas:b=no
+        useExisting:b=no
+        isUnit:b=no
+        isAirfield:b=no
+        isStrictSpawn:b=no
+        spawnEffect:b=no
+        team:t="B"
+        loc_name:t="PvP Port - Team B (heli)"
+        isIndividual:b=yes
+        showOnMap:b=yes
+        radius:r=-1
+        tags{
+          helicopter:b=yes
+          type_attack_helicopter:b=yes
+          type_utility_helicopter:b=yes
+        }
+      }
+      missionMarkAsRespawnPoint{
+        target:t="chill_A_heli_grp"
+        offset:p3=0, 0, 0
+        canSpawnOnNeutral:b=no
+        removeAreas:b=no
+        useExisting:b=no
+        isUnit:b=no
+        isAirfield:b=no
+        isStrictSpawn:b=no
+        spawnEffect:b=no
+        team:t="A"
+        loc_name:t="Chill Outskirts - no weapons (heli)"
+        isIndividual:b=yes
+        showOnMap:b=yes
+        radius:r=-1
+        tags{
+          helicopter:b=yes
+          type_attack_helicopter:b=yes
+          type_utility_helicopter:b=yes
+        }
+      }
+      missionMarkAsRespawnPoint{
+        target:t="chill_B_heli_grp"
+        offset:p3=0, 0, 0
+        canSpawnOnNeutral:b=no
+        removeAreas:b=no
+        useExisting:b=no
+        isUnit:b=no
+        isAirfield:b=no
+        isStrictSpawn:b=no
+        spawnEffect:b=no
+        team:t="B"
+        loc_name:t="Chill Outskirts - no weapons (heli)"
+        isIndividual:b=yes
+        showOnMap:b=yes
+        radius:r=-1
+        tags{
+          helicopter:b=yes
+          type_attack_helicopter:b=yes
+          type_utility_helicopter:b=yes
+        }
+      }
       moAddMissionObjective{
         target:t="discord.gg/thunderaces"
         unit_or_area:t="discord_marker_01"
@@ -623,7 +707,7 @@ triggers{
   }
 
   infinite_ammo{
-    is_enabled:b=yes
+    is_enabled:b=no
     comments:t=""
 
     props{
@@ -1949,6 +2033,42 @@ units{
       squad_members:t="chill_B_air"
     }
   }
+
+  area_squad{
+    name:t="pvp_A_heli_grp"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [-800, 200, 300]]
+
+    props{
+      squad_members:t="pvp_A_heli"
+    }
+  }
+
+  area_squad{
+    name:t="pvp_B_heli_grp"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [800, 200, 300]]
+
+    props{
+      squad_members:t="pvp_B_heli"
+    }
+  }
+
+  area_squad{
+    name:t="chill_A_heli_grp"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [-15150, 200, 15300]]
+
+    props{
+      squad_members:t="chill_A_heli"
+    }
+  }
+
+  area_squad{
+    name:t="chill_B_heli_grp"
+    tm:m=[[1.0, 0, 0.0] [0, 1, 0] [-0.0, 0, 1.0] [-14850, 200, 15300]]
+
+    props{
+      squad_members:t="chill_B_heli"
+    }
+  }
 }
 
 areas{
@@ -2240,9 +2360,41 @@ areas{
     }
   }
 
+  pvp_A_heli{
+    type:t="Sphere"
+    tm:m=[[50.0, 0, 0.0] [0, 50, 0] [-0.0, 0, 50.0] [-800, 200, 300]]
+
+    props{
+    }
+  }
+
+  pvp_B_heli{
+    type:t="Sphere"
+    tm:m=[[50.0, 0, 0.0] [0, 50, 0] [-0.0, 0, 50.0] [800, 200, 300]]
+
+    props{
+    }
+  }
+
+  chill_A_heli{
+    type:t="Sphere"
+    tm:m=[[50.0, 0, 0.0] [0, 50, 0] [-0.0, 0, 50.0] [-15150, 200, 15300]]
+
+    props{
+    }
+  }
+
+  chill_B_heli{
+    type:t="Sphere"
+    tm:m=[[50.0, 0, 0.0] [0, 50, 0] [-0.0, 0, 50.0] [-14850, 200, 15300]]
+
+    props{
+    }
+  }
+
   chill_zone{
     type:t="Sphere"
-    tm:m=[[25333.0, 0, 0.0] [0, 25333, 0] [-0.0, 0, 25333.0] [-15000, 5, 15000]]
+    tm:m=[[21533.0, 0, 0.0] [0, 21533, 0] [-0.0, 0, 21533.0] [-15000, 5, 15000]]
 
     props{
     }
