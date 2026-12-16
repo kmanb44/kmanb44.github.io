@@ -173,16 +173,6 @@ triggers{
     }
 
     actions{
-      missionBattleArea{
-        area:t="battle_area"
-        air:b=yes
-        ground:b=yes
-        mapArea:b=no
-        airMapArea:b=no
-        killArea:b=no
-        detectionArea:b=no
-        killOutOfBattleArea:b=no
-      }
       missionMarkAsRespawnPoint{
         target:t="pvp_A_tank_grp"
         offset:p3=0, 0, 0
@@ -560,6 +550,7 @@ triggers{
         object:t="PlayerSquad"
         useForTriggerFiltered:b=yes
         cannotShoot:b=yes
+        isImmortal:b=yes
       }
     }
   }
@@ -598,6 +589,7 @@ triggers{
         object:t="PlayerSquad"
         useForTriggerFiltered:b=yes
         cannotShoot:b=no
+        isImmortal:b=no
       }
     }
   }
